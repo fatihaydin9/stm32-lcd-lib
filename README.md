@@ -8,19 +8,26 @@ This library provides to using STM32 and LCD together. This library debugged and
 `Open lcd_config.h file with text editor.`  
 
 **4 Bit(Default) Mode Installation**   
-Select port and pins which is suitable for your device. 
+Select ports and pins which are suitable for your device. 
 
 ```c
 /* CONFIG FOR LIBRARY USER */
-#define GPIO_PORT GPIOC
+#define DATA5_PORT GPIOC
+#define DATA6_PORT GPIOC
+#define DATA7_PORT GPIOC
+#define DATA8_PORT GPIOC
 
-#define DATA_PIN1 GPIO_PIN_1
-#define DATA_PIN2 GPIO_PIN_2
-#define DATA_PIN3 GPIO_PIN_3
-#define DATA_PIN4 GPIO_PIN_4
+//4 pin mode -> pins
+#define DATA5_Pin GPIO_PIN_5
+#define DATA6_Pin GPIO_PIN_6
+#define DATA7_Pin GPIO_PIN_7
+#define DATA8_Pin GPIO_PIN_8
 
-#define E_PIN  GPIO_PIN_5
-#define RS_PIN GPIO_PIN_6
+#define RS_PORT GPIOC
+#define RS_Pin GPIO_PIN_9
+
+#define E_PORT GPIOC
+#define E_Pin  GPIO_PIN_10
 
 ```
 **8 Bit Mode Installation**  
@@ -29,10 +36,14 @@ If you want to work with 8 bit mode, you should be uncomment this area in "lcd_c
 //if 8-bit mode selected;
 
 #define LCD8Bit
-#define DATA_PIN5 GPIO_PIN_5
-#define DATA_PIN6 GPIO_PIN_6
-#define DATA_PIN7 GPIO_PIN_7
-#define DATA_PIN8 GPIO_PIN_8
+#define DATA1_PORT GPIOC
+#define DATA2_PORT GPIOC
+#define DATA3_PORT GPIOC
+#define DATA4_PORT GPIOC
+#define DATA1_Pin GPIO_PIN_1
+#define DATA2_Pin GPIO_PIN_2
+#define DATA3_Pin GPIO_PIN_3
+#define DATA4_Pin GPIO_PIN_4
 
 ```
 
