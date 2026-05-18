@@ -13,19 +13,19 @@ char display_settings;
 //Sending falling edge signal to EPin for waking up LCD
 static void fallingEdge(void)
 {
-    HAL_GPIO_WritePin(GPIO_PORT, E_Pin, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIO_PORT, E_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIO_PORT, E_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(E_PORT, E_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(E_PORT, E_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(E_PORT, E_Pin, GPIO_PIN_RESET);
     HAL_Delay(1);
 }
 
 #ifndef LCD8Bit
 	static void send4Bits(char data)
 	{
-		HAL_GPIO_WritePin(GPIO_PORT, DATA5_Pin, SET_IF(data&0x01));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA6_Pin, SET_IF(data&0x02));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA7_Pin, SET_IF(data&0x04));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA8_Pin, SET_IF(data&0x08));
+		HAL_GPIO_WritePin(DATA5_PORT, DATA5_Pin, SET_IF(data&0x01));
+		HAL_GPIO_WritePin(DATA6_PORT, DATA6_Pin, SET_IF(data&0x02));
+		HAL_GPIO_WritePin(DATA7_PORT, DATA7_Pin, SET_IF(data&0x04));
+		HAL_GPIO_WritePin(DATA8_PORT, DATA8_Pin, SET_IF(data&0x08));
 
 		fallingEdge();
 	}
@@ -35,14 +35,14 @@ static void fallingEdge(void)
 	static void send8Bits(char val)
 	{
 
-		HAL_GPIO_WritePin(GPIO_PORT, DATA1_Pin, SET_IF(val&0x01));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA2_Pin, SET_IF(val&0x02));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA3_Pin, SET_IF(val&0x04));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA4_Pin, SET_IF(val&0x08));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA5_Pin, SET_IF(val&0x10));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA6_Pin, SET_IF(val&0x20));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA7_Pin, SET_IF(val&0x40));
-		HAL_GPIO_WritePin(GPIO_PORT, DATA8_Pin, SET_IF(val&0x80));
+		HAL_GPIO_WritePin(DATA1_PORT, DATA1_Pin, SET_IF(val&0x01));
+		HAL_GPIO_WritePin(DATA2_PORT, DATA2_Pin, SET_IF(val&0x02));
+		HAL_GPIO_WritePin(DATA3_PORT, DATA3_Pin, SET_IF(val&0x04));
+		HAL_GPIO_WritePin(DATA4_PORT, DATA4_Pin, SET_IF(val&0x08));
+		HAL_GPIO_WritePin(DATA5_PORT, DATA5_Pin, SET_IF(val&0x10));
+		HAL_GPIO_WritePin(DATA6_PORT, DATA6_Pin, SET_IF(val&0x20));
+		HAL_GPIO_WritePin(DATA7_PORT, DATA7_Pin, SET_IF(val&0x40));
+		HAL_GPIO_WritePin(DATA8_PORT, DATA8_Pin, SET_IF(val&0x80));
 
 		fallingEdge();
 	}
@@ -51,10 +51,10 @@ static void fallingEdge(void)
 static void sendCommand(char cmd)
 {
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
+    	HAL_GPIO_WritePin(RS_PORT, RS_Pin, GPIO_PIN_RESET);
 		send8Bits(cmd);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
+	    HAL_GPIO_WritePin(RS_PORT, RS_Pin, GPIO_PIN_RESET);
 		send4Bits(cmd >> 4);
 		send4Bits(cmd);
 	#endif
@@ -63,10 +63,10 @@ static void sendCommand(char cmd)
 static void sendData(char data)
 {
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
+    	HAL_GPIO_WritePin(RS_PORT, RS_Pin, GPIO_PIN_SET);
 		send8Bits(data);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
+	    HAL_GPIO_WritePin(RS_PORT, RS_Pin, GPIO_PIN_SET);
 		send4Bits(data >> 4);
 		send4Bits(data);
 	#endif
@@ -93,8 +93,8 @@ void writeLCD (char *str)
 
 void initLCD(void)
 {
-    HAL_GPIO_WritePin(GPIO_PORT, E_Pin,  	 GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, 	 GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(E_PORT, E_Pin,  	 GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(RS_PORT, RS_Pin, 	 GPIO_PIN_RESET);
 
 	HAL_Delay(50);
 
