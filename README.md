@@ -1,3 +1,5 @@
+
+
 ## LCD (16x2) Library For STM32
 **Compatible with All STM32 Boards**
 
@@ -9,6 +11,7 @@ This library provides to using STM32 and LCD together. This library debugged and
 
 **4 Bit(Default) Mode Installation**   
 Select port and pins which is suitable for your device. 
+Connect the LCD RW pin to GND.
 
 ```c
 /* CONFIG FOR LIBRARY USER */
